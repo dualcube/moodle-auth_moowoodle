@@ -30,6 +30,21 @@ namespace auth_moowoodle\local;
  */
 class crypto {
     /**
+     * Derive a purpose-specific key from the shared SSO secret via HKDF, so the
+     * same secret never serves two different cryptographic uses (encryption and
+     * HMAC signing) as the same literal key. Must match MooWoodlePro\Util::derive_key()
+     * on the WordPress side exactly (same hash, length, and info string) or SSO
+     * payloads encrypted on one side will fail to decrypt on the other.
+     *
+     * @param string $secret Shared SSO secret key.
+     * @param string $info Context string identifying what this derived key is for.
+     * @return string 32-byte derived key.
+     */
+    public static function derive_key(string $secret, string $info): string {
+        return hash_hkdf('sha256', $secret, 32, $info);
+    }
+
+    /**
      * Encrypt data using AES-256-GCM.
      *
      * @param array $data Data to encrypt.
@@ -37,7 +52,7 @@ class crypto {
      * @return string|false Encrypted URL-safe data.
      */
     public static function encrypt(array $data, string $key) {
-        $key = hash('sha256', $key, true);
+        $key = self::derive_key($key, 'moowoodle-sso-encryption');
         $iv = random_bytes(12);
         $tag = '';
 
@@ -83,7 +98,7 @@ class crypto {
         $iv = substr($encrypted, 0, 12);
         $tag = substr($encrypted, 12, 16);
         $ciphertext = substr($encrypted, 28);
-        $key = hash('sha256', $key, true);
+        $key = self::derive_key($key, 'moowoodle-sso-encryption');
 
         $decrypted = openssl_decrypt(
             $ciphertext,
