@@ -84,7 +84,8 @@ if ($passkey) {
             'mdl_email' => $user->email,
             'timestamp' => $requestdata['timestamp'],
             'course_id' => $requestdata['course_id'],
-            'user_id' => $requestdata['wp_user_id'],
+            'user_id' => $user->id,
+            'wp_user_id' => $requestdata['wp_user_id'],
             'nonce' => $requestdata['nonce'],
             'request_token' => $requesttoken,
         ];
