@@ -69,6 +69,21 @@ class settings_handler {
         'core_group_delete_group_members',
     ];
 
+    /** @var string[] Read-only optional functions, offered only on IOMAD sites. */
+    const IOMAD_READONLY_SYNC_FUNCTIONS = [
+        'block_iomad_company_admin_get_companies',
+        'block_iomad_company_admin_get_license_info',
+        'block_iomad_company_admin_get_license_from_id',
+    ];
+
+    /** @var string[] Data-changing optional functions, offered only on IOMAD sites. */
+    const IOMAD_MUTATING_SYNC_FUNCTIONS = [
+        'block_iomad_company_admin_assign_users',
+        'block_iomad_company_admin_unassign_users',
+        'block_iomad_company_admin_allocate_licenses',
+        'auth_moowoodle_unallocate_company_licenses',
+    ];
+
     /**
      * Authentication methods an account is allowed to use and still sign in through
      * the WordPress SSO link, as configured via auth_moowoodle/ssoauthmethods.
@@ -307,11 +322,29 @@ class settings_handler {
     }
 
     /**
+     * Whether this site is running IOMAD.
+     *
+     * @return bool
+     */
+    public static function is_iomad_installed(): bool {
+        return \core_component::get_plugin_directory('block', 'iomad_company_admin') !== null;
+    }
+
+    /**
      * All functions the admin can optionally grant to the web service.
      *
      * @return string[]
      */
     public static function get_selectable_sync_functions(): array {
+        if (self::is_iomad_installed()) {
+            return array_merge(
+                self::READONLY_SYNC_FUNCTIONS,
+                self::MUTATING_SYNC_FUNCTIONS,
+                self::IOMAD_READONLY_SYNC_FUNCTIONS,
+                self::IOMAD_MUTATING_SYNC_FUNCTIONS
+            );
+        }
+
         return array_merge(self::READONLY_SYNC_FUNCTIONS, self::MUTATING_SYNC_FUNCTIONS);
     }
 
