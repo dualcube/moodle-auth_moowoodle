@@ -54,6 +54,7 @@ $string['runsetupwizard'] = 'Run setup wizard';
 $string['setupwizard_reminder'] = 'MooWoodle Connect is installed but not fully set up yet. {$a} to connect this site to your WordPress plugin.';
 $string['redosetup'] = 'Restart wizard';
 $string['gotosettings'] = 'Go to settings';
+$string['iomadrequired'] = 'This function requires IOMAD, which is not installed on this site.';
 $string['managetokens'] = 'Manage web service tokens';
 
 // Setup wizard: general.
@@ -139,6 +140,13 @@ $string['syncfunc_core_cohort_delete_cohort_members'] = 'core_cohort_delete_coho
 $string['syncfunc_core_group_create_groups'] = 'core_group_create_groups - create course groups';
 $string['syncfunc_core_group_add_group_members'] = 'core_group_add_group_members - add users to groups';
 $string['syncfunc_core_group_delete_group_members'] = 'core_group_delete_group_members - remove users from groups (destructive)';
+$string['syncfunc_block_iomad_company_admin_get_companies'] = 'block_iomad_company_admin_get_companies - get IOMAD companies';
+$string['syncfunc_block_iomad_company_admin_get_license_info'] = 'block_iomad_company_admin_get_license_info - get IOMAD company license information';
+$string['syncfunc_block_iomad_company_admin_get_license_from_id'] = 'block_iomad_company_admin_get_license_from_id - get an IOMAD license and its courses';
+$string['syncfunc_block_iomad_company_admin_assign_users'] = 'block_iomad_company_admin_assign_users - assign users to IOMAD companies';
+$string['syncfunc_block_iomad_company_admin_unassign_users'] = 'block_iomad_company_admin_unassign_users - remove users from IOMAD companies (destructive)';
+$string['syncfunc_block_iomad_company_admin_allocate_licenses'] = 'block_iomad_company_admin_allocate_licenses - allocate IOMAD course licenses to users';
+$string['syncfunc_auth_moowoodle_unallocate_company_licenses'] = 'auth_moowoodle_unallocate_company_licenses - remove IOMAD license allocations, including ones in use (destructive)';
 $string['synchronization_requirednote_heading'] = 'Note: The following web service functions are automatically added and managed by the MooWoodle authentication plugin. They are required for user synchronization and do not need to be selected manually on this page:';
 $string['synchronization_requiredfunction_get_users'] = 'auth_moowoodle_get_users — Get user data.';
 $string['synchronization_requiredfunction_user_sync'] = 'auth_moowoodle_user_sync — Sync user data with WordPress or an external source.';

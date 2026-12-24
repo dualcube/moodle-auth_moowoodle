@@ -272,6 +272,11 @@ switch ($step) {
         $readonlyfunctions = settings_handler::READONLY_SYNC_FUNCTIONS;
         $mutatingfunctions = settings_handler::MUTATING_SYNC_FUNCTIONS;
 
+        if (settings_handler::is_iomad_installed()) {
+            $readonlyfunctions = array_merge($readonlyfunctions, settings_handler::IOMAD_READONLY_SYNC_FUNCTIONS);
+            $mutatingfunctions = array_merge($mutatingfunctions, settings_handler::IOMAD_MUTATING_SYNC_FUNCTIONS);
+        }
+
         $form = new synchronization_form($pageurl, [
             'readonly' => $readonlyfunctions,
             'mutating' => $mutatingfunctions,
