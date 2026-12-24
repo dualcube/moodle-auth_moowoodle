@@ -38,4 +38,11 @@ $functions = [
         'type'          => 'write',
         'capabilities'  => 'moodle/user:create,moodle/user:update',
     ],
+
+    'auth_moowoodle_unallocate_company_licenses' => [
+        'classname'     => 'auth_moowoodle\external\unallocate_company_licenses',
+        'description'   => 'Unallocate IOMAD company licenses, including allocations in use',
+        'type'          => 'write',
+        'capabilities'  => 'block/iomad_company_admin:allocate_licenses',
+    ],
 ];

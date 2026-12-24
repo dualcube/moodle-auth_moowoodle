@@ -54,6 +54,7 @@ $string['runsetupwizard'] = 'Run setup wizard';
 $string['setupwizard_reminder'] = 'MooWoodle Connect is installed but not fully set up yet. {$a} to connect this site to your WordPress plugin.';
 $string['redosetup'] = 'Restart wizard';
 $string['gotosettings'] = 'Go to settings';
+$string['iomadrequired'] = 'This function requires IOMAD, which is not installed on this site.';
 $string['managetokens'] = 'Manage web service tokens';
 
 // Setup wizard: general.
