@@ -31,4 +31,4 @@ $plugin->requires = 2024100700;
 $plugin->supported = [450, 530];
 $plugin->component = 'auth_moowoodle';
 $plugin->maturity = MATURITY_STABLE;
-$plugin->release = '1.1.5 (Build: 2026123000)';
+$plugin->release = '1.1.6 (Build: 2026123000)';
