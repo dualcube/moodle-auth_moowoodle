@@ -97,7 +97,6 @@ class unallocate_company_licenses extends external_api {
      * Get the IOMAD license table and column names, which differ between IOMAD releases.
      *
      * @return array Keys: companies, licenses, courses, users (table names) and usercourse (column name).
-     * @throws \moodle_exception If IOMAD is not installed.
      */
     private static function get_license_schema(): array {
         global $DB;
@@ -114,17 +113,13 @@ class unallocate_company_licenses extends external_api {
             ];
         }
 
-        if ($dbman->table_exists('companylicense')) {
-            return [
-                'companies' => 'company',
-                'licenses' => 'companylicense',
-                'courses' => 'companylicense_courses',
-                'users' => 'companylicense_users',
-                'usercourse' => 'licensecourseid',
-            ];
-        }
-
-        throw new \moodle_exception('iomadrequired', 'auth_moowoodle');
+        return [
+            'companies' => 'company',
+            'licenses' => 'companylicense',
+            'courses' => 'companylicense_courses',
+            'users' => 'companylicense_users',
+            'usercourse' => 'licensecourseid',
+        ];
     }
 
     /**
