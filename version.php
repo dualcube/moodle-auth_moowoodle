@@ -27,8 +27,8 @@ defined('MOODLE_INTERNAL') || die();
 
 $plugin->version = 2026123000;
 $plugin->requires = 2024100700;
-// Tested against Moodle 4.5 LTS through 5.3 (branches 500-530).
-$plugin->supported = [450, 530];
+// Tested against Moodle 4.5 LTS through 5.3.
+$plugin->supported = [405, 503];
 $plugin->component = 'auth_moowoodle';
 $plugin->maturity = MATURITY_STABLE;
 $plugin->release = '1.1.6 (Build: 2026123000)';
